@@ -1,3 +1,21 @@
+# Kết Quả Thực Nghiệm — Day 17 · Neural Network Architectures & DDIM Diffusion
+
+**Học viên:** Lê Sông Thao (`2A202603534`) · **Lớp:** K5-L3A · **Track 4 Perception** · **Thiết bị:** PyTorch CPU (`MNIST`, `55.000` ảnh train, đối chứng 3 seeds `0, 1, 2`).
+
+Tự cài đặt và so sánh định lượng `RawMLP`, `CNN (F.unfold)`, `LSTM`, `ViT`, `CNN+Attention` cùng phép thử xáo pixel (`--permute`) và mô hình sinh `TinyUNet` DDIM Diffusion. Báo cáo đầy đủ: [report.md](report.md) · Bảng số đo: [results.csv](results.csv), [diffusion.csv](diffusion.csv).
+
+| Mô hình & cấu hình (3 seeds) | Tham số | `test_acc` | `shift4_acc` (dịch 4px) | `p95` (ms) | Phát hiện chính |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| `raw_mlp default` | `50.890` | `95.83 ± 0.34%` | `29.14 ± 1.05%` | `0.115` | Không nhạy phép xáo pixel (`+0.34 điểm %`), nhạy dịch chuyển vị trí. |
+| `cnn w8-flatten` (gốc) | `9.098` | `98.47 ± 0.11%` | `62.82 ± 1.45%` | `2.006` | Ít tham số hơn MLP `5.59×`; xáo pixel làm tụt **`−3.56 điểm %`** (chứng minh spatial locality). |
+| **`cnn_attn default-aug2`** *(chọn)* | **`15.306`** | **`98.00 ± 0.15%`** | **`96.05 ± 0.32%`** | **`1.199`** | Tăng **`+33.23 điểm %`** ở `shift4_acc` và `+2.35 điểm %` ở `shift2_acc` (`97.64%`), train `37.27s`. |
+| **Bonus `TinyUNet` (DDIM)** | `349.633` | — | — | `79.4 / bước` | Sinh 64 ảnh với 20 bước mất **`1.59s`** — nhanh **`9.5×`** so với 200 bước (`15.07s`) mà vẫn giữ rõ nét chữ số. |
+
+> [!NOTE]
+> Phần bên dưới giữ nguyên hướng dẫn đề bài gốc của khóa học để bảo toàn hồ sơ nộp bài (`verify.py` kiểm định trực tiếp `report.md` và `results.csv`).
+
+---
+
 # Day 17 · Viết và kiểm thử MLP, CNN
 
 **K5 L3 · Track 4 · Day 17 · Bài nộp cá nhân.** Xem [checkpoint](CHECKPOINTS.md), [quy tắc làm bài](RULES.md), [hướng dẫn nộp](SUBMISSION.md) và [rubric](RUBRIC.md).
